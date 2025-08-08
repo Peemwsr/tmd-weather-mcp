@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "mcp-mssql-1.0": {
+      "command": "C:/Users/NT/anaconda3/envs/mcp-mssql-1.0/python.exe",
+      "args": ["D:/BootsCamp/mcp-server-main/mcp-server-main/Stable/pythonmssql/mssql_server.py"]
+    },
+    "mcp-rag-qdrant-1.0": {
+     "command": "C:/Users/NT/anaconda3/envs/mcp-rag-qdrant-1.0/python.exe",
+     "args": [
+       "D:/BootsCamp/mcp-server-main/mcp-server-main/Stable/pyrag_new/run.py",
+       "--mode",
+       "mcp"
+     ],
+     "env": {
+       "QDRANT_URL": "http://34.172.249.243:6333",
+       "EMBEDDING_PROVIDER": "ollama",
+       "OLLAMA_URL": "http://209.15.123.47:11434"
+     }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:/Users/NT/Desktop/BootcampFile"
+      ]
+    },
+    "dmsc-specimen-server": {
+      "command": "C:/Users/NT/Desktop/BootcampFile/dmsc-specimen-server/.venv/Scripts/python.exe",
+      "args": ["-m", "dmsc_specimen_server.main"],
+      "cwd": "C:/Users/NT/Desktop/BootcampFile/dmsc-specimen-server",
+      "env": {
+        "PYTHONPATH": "C:/Users/NT/Desktop/BootcampFile/dmsc-specimen-server"
+      }
+    },
+    "tmd-weather": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "C:/Users/NT/Desktop/BootcampFile/tmd-weather-mcp-server",
+        "run",
+        "tmd_weather_server.py"
+      ],
+      "cwd": "C:/Users/NT/Desktop/BootcampFile/tmd-weather-mcp-server",
+      "env": {
+        "PYTHONPATH": "C:/Users/NT/Desktop/BootcampFile/tmd-weather-mcp-server"
+      }
+    }
+  }
+}

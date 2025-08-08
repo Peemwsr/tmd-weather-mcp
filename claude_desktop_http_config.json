@@ -1,0 +1,39 @@
+# TMD Weather MCP Server - Claude Desktop Config for HTTP
+
+# For HTTP deployment, update your Claude Desktop configuration
+
+{
+  "mcpServers": {
+    "tmd-weather-http": {
+      "command": "curl",
+      "args": [
+        "-s",
+        "-X", "POST",
+        "http://YOUR_SERVER_IP/api/mcp/call",
+        "-H", "Content-Type: application/json",
+        "-d", "{\"tool\": \"get_weather_summary\", \"args\": {}}"
+      ],
+      "description": "TMD Weather MCP Server via HTTP"
+    }
+  }
+}
+
+# Alternative: Use with HTTP MCP Client
+{
+  "mcpServers": {
+    "tmd-weather-remote": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/cli",
+        "http://YOUR_SERVER_IP:8000/mcp"
+      ],
+      "description": "Remote TMD Weather MCP Server"
+    }
+  }
+}
+
+# Replace YOUR_SERVER_IP with actual server IP address
+# Examples:
+# - http://192.168.1.100:8000/mcp
+# - http://my-server.com:8000/mcp
+# - http://10.0.0.50/mcp (if using nginx proxy)
